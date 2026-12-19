@@ -1,0 +1,30 @@
+{
+    "project": "End-to-End Facial Recognition System on LFW",
+    "model_architecture": "FaceEmbeddingCNN",
+    "embedding_size": 128,
+    "embedding_normalization": "L2",
+    "input_channels": 1,
+    "input_height": 62,
+    "input_width": 47,
+    "dataset": "LFW",
+    "min_faces_per_person": 20,
+    "resize": 0.5,
+    "preprocessing": {
+        "color_mode": "grayscale",
+        "pixel_range": "0 to 1",
+        "training_augmentation": [
+            "RandomHorizontalFlip",
+            "RandomRotation",
+            "RandomAffine"
+        ],
+        "validation_augmentation": "None"
+    },
+    "loss_function": "TripletLoss",
+    "margin": 0.2,
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "epochs": 15,
+    "selected_mining_strategy": "semi-hard",
+    "selected_model": "semi-hard_mining_model.pth",
+    "verification_threshold": null
+}
