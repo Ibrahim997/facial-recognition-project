@@ -1,0 +1,447 @@
+:root {
+  --ink: #122735;
+  --slate: #607183;
+  --mint: #92efd0;
+  --teal: #076959;
+  --line: #dce4e7;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+body {
+  color: var(--ink);
+  background: #f3f6f7;
+  font: 15px/1.5 "Segoe UI",Arial,sans-serif;
+}
+
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 221px;
+  padding: 32px 19px;
+  background: #102332;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand,nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand {
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  margin: 0 10px 55px;
+}
+
+.eyebrow {
+  font: bold 11px/1.5 ui-monospace,monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: #96acba;
+  margin: 0 14px 14px;
+}
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a {
+  color: #c6d5dd;
+  padding: 13px 14px;
+  border-radius: 9px;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+nav a:hover,nav a[aria-current] {
+  color: var(--mint);
+  background: #223d49;
+}
+
+nav a:nth-child(5) {
+  margin-top: 28px;
+}
+
+.privacy {
+  margin-top: auto;
+  color: #a6b9c6;
+  border-top: 1px solid #37505c;
+  padding: 18px 9px;
+  font-size: 13px;
+}
+
+.privacy strong {
+  color: #fff;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+main {
+  margin-left: 221px;
+  padding: 0 4vw 28px;
+  max-width: 1550px;
+}
+
+header {
+  height: 84px;
+  font-weight: 600;
+}
+
+#status {
+  color: #985122;
+  background: #ffeddb;
+  padding: 7px 13px;
+  border-radius: 26px;
+  font-size: 13px;
+}
+
+#status.ok {
+  color: #136251;
+  background: #dbf4ea;
+}
+
+#status:before {
+  content: '';
+  display: inline-block;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  margin-right: 8px;
+}
+
+h1,h2 {
+  font-weight: 650;
+  letter-spacing: -.046em;
+}
+
+h1 {
+  font-size: clamp(30px,3.35vw,54px);
+}
+
+h2 {
+  font-size: 20px;
+  letter-spacing: -.03em;
+  margin-bottom: 18px;
+}
+
+p,small,footer,article span,#speed,#seen {
+  color: var(--slate);
+}
+
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: 38px 4%;
+  border-radius: 20px;
+  color: white;
+  background: radial-gradient(circle at 79% 55%,#195d60,transparent 43%),linear-gradient(110deg,#132939,#0d373f);
+}
+
+.hero p {
+  color: #c5dbdf;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+.hero .eyebrow {
+  margin: 0 0 13px;
+  color: var(--mint);
+}
+
+#mesh {
+  position: absolute;
+  right: 2%;
+  height: 99%;
+  top: 0;
+  z-index: -1;
+}
+
+button {
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: white;
+}
+
+button:hover {
+  filter: brightness(.94);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.primary {
+  background: var(--teal);
+  color: white;
+  border-color: transparent;
+}
+
+.hero .primary {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.ghost {
+  background: transparent;
+  color: white;
+  border-color: #69828a;
+}
+
+.metrics,.bottom {
+  margin-top: 18px;
+}
+
+.bottom {
+  grid-template-columns: 1.65fr 1fr;
+}
+
+article,.cardform {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+
+.metrics strong {
+  display: block;
+  margin: 7px 0 3px;
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+
+.metrics span,.metrics a, small,footer {
+  font-size: 13px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #eaf0f2;
+}
+
+.item:first-child {
+  border: 0;
+  padding-top: 0;
+}
+
+.item small,.item span {
+  display: block;
+}
+
+#log:empty:before,#people:empty:before {
+  content: 'No activity yet. Analyse an image or start the webcam.';
+  display: block;
+  padding: 27px 0;
+  color: var(--slate);
+}
+
+#people:empty:before {
+  content: 'Your gallery is empty. Detected faces will appear as Unknown.';
+}
+
+#notice,#busy {
+  padding: 13px 18px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  background: #dfefed;
+  color: #08524a;
+}
+
+#notice.bad {
+  background: #ffe5dc;
+  color: #892712;
+}
+
+#source {
+  max-width: 365px;
+  flex: 1 1 230px;
+}
+
+#stage {
+  background: #112733;
+  color: #d4e1e6;
+  border-radius: 16px;
+  min-height: 335px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-width: 0;
+}
+
+#media {
+  position: relative;
+  max-width: 100%;
+}
+
+#media img,#media video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 65vh;
+}
+
+#boxes {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#speed,#seen,#faces {
+  margin: 12px 0;
+}
+
+.cardform {
+  max-width: 690px;
+}
+
+.cardform label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.cardform input {
+  margin-bottom: 22px;
+}
+
+#thumbs img {
+  width: 74px;
+  height: 74px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin: 0 0 16px;
+}
+
+.remove {
+  color: #a23b2c;
+  padding: 7px 11px;
+}
+
+footer {
+  margin-top: 30px;
+}
+
+@media (max-width:1050px) {
+  #mesh {
+    right: -9%;
+    opacity: .55;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics article {
+    padding: 16px;
+  }
+}
+
+@media (max-width:850px) {
+  aside {
+    position: static;
+    width: 100%;
+    padding: 12px 4%;
+  }
+
+  .brand {
+    margin: 0 0 8px;
+    font-size: 22px;
+  }
+
+  .brand svg {
+    width: 29px;
+  }
+
+  aside .eyebrow,.privacy {
+    display: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  nav a,nav a:nth-child(5) {
+    font-size: 13px;
+    gap: 5px;
+    margin: 0;
+    padding: 8px;
+  }
+
+  nav svg {
+    width: 16px;
+  }
+
+  main {
+    margin-left: 0;
+  }
+
+  header {
+    height: 64px;
+  }
+
+  #mesh {
+    opacity: .28;
+  }
+
+  .hero {
+    padding: 27px 6%;
+  }
+}
+
+@media (max-width:540px) {
+  #mesh {
+    display: none;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  button {
+    padding: 10px 12px;
+  }
+
+  .metrics strong {
+    font-size: 23px;
+  }
+
+  .metrics article {
+    padding: 12px 16px;
+  }
+
+  .metrics strong {
+    display: inline-block;
+    margin: 0 12px;
+  }
+
+  .metrics article small {
+    display: block;
+  }
+
+  .hero button {
+    font-size: 13px;
+  }
+}

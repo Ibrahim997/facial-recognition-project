@@ -1,0 +1,67 @@
+{
+  "verification_threshold": 1.5557610988616943,
+  "balanced_accuracy": 0.8240740740740741,
+  "pairs": 1404,
+  "gallery": {
+    "1": {
+      "threshold": 1.2637332677841187,
+      "known_probes": 30,
+      "unknown_probes": 1500,
+      "rank1": 1.0,
+      "correct_accept": 0.9,
+      "wrong_name": 0.0,
+      "known_rejected": 0.1,
+      "unknown_accepted": 0.1
+    },
+    "2": {
+      "threshold": 1.069865107536316,
+      "known_probes": 60,
+      "unknown_probes": 1500,
+      "rank1": 0.9666666666666667,
+      "correct_accept": 0.6833333333333333,
+      "wrong_name": 0.0,
+      "known_rejected": 0.31666666666666665,
+      "unknown_accepted": 0.1
+    },
+    "5": {
+      "threshold": 0.8722478151321411,
+      "known_probes": 150,
+      "unknown_probes": 1500,
+      "rank1": 0.8266666666666667,
+      "correct_accept": 0.5133333333333333,
+      "wrong_name": 0.04,
+      "known_rejected": 0.44666666666666666,
+      "unknown_accepted": 0.1
+    },
+    "10": {
+      "threshold": 0.7559123635292053,
+      "known_probes": 300,
+      "unknown_probes": 1500,
+      "rank1": 0.6866666666666666,
+      "correct_accept": 0.3433333333333333,
+      "wrong_name": 0.06666666666666667,
+      "known_rejected": 0.59,
+      "unknown_accepted": 0.1
+    },
+    "20": {
+      "threshold": 0.6442210078239441,
+      "known_probes": 600,
+      "unknown_probes": 1500,
+      "rank1": 0.5883333333333334,
+      "correct_accept": 0.25166666666666665,
+      "wrong_name": 0.06833333333333333,
+      "known_rejected": 0.68,
+      "unknown_accepted": 0.1
+    },
+    "40": {
+      "threshold": 0.5954878926277161,
+      "known_probes": 1200,
+      "unknown_probes": 1500,
+      "rank1": 0.465,
+      "correct_accept": 0.2175,
+      "wrong_name": 0.08416666666666667,
+      "known_rejected": 0.6983333333333334,
+      "unknown_accepted": 0.1
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "model": {
+    "dim": 128,
+    "dropout": 0.1
+  },
+  "preprocessing": {
+    "size": 40,
+    "crop": [
+      65,
+      67,
+      185,
+      187
+    ],
+    "mode": "RGB",
+    "scale": 127.5,
+    "standardize": "per image, shared across channels, std floor 0.1"
+  },
+  "seed": 2026,
+  "margin": 0.2,
+  "distance": "squared L2",
+  "verification_threshold": 1.5557610988616943,
+  "gallery_thresholds": {
+    "1": 1.2637332677841187,
+    "2": 1.069865107536316,
+    "5": 0.8722478151321411,
+    "10": 0.7559123635292053,
+    "20": 0.6442210078239441,
+    "40": 0.5954878926277161
+  },
+  "experiment": "semi-hard-0.0014",
+  "epoch": 30,
+  "parameters": 283680,
+  "weights_sha256": "37df0d9d30646726eb10284afe0fdbc109a5744cf9d2cfcb754a430434812ae9"
+}

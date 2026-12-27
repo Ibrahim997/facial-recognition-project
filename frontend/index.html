@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iris | Face recognition lab</title>
+    <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/vendor/utilities.css">
+    <link rel="stylesheet" href="/css/lab.css">
+  </head>
+
+  <body>
+    <aside>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#8de9cd"/>
+          <g fill="none" stroke="#112e34" stroke-width="2.5">
+            <circle cx="20" cy="20" r="6"/>
+            <path d="M9 16V9h7m8 0h7v7m0 8v7h-7m-8 0H9v-7"/>
+          </g>
+        </svg>Iris
+      </div>
+      <div class="eyebrow">Workspace</div>
+      <nav id="menu" aria-label="Workspace"></nav>
+      <div class="privacy"><strong>Local session</strong><br>Photos stay on this computer. Enrol only with permission.</div>
+    </aside>
+
+    <main>
+      <header class="d-flex justify-content-between align-items-center">
+        <span>Face recognition lab</span>
+        <span id="status" role="status">Connecting…</span>
+      </header>
+
+      <div id="notice" role="alert" hidden></div>
+      <div id="busy" hidden role="status">
+        <span class="spinner-border spinner-border-sm me-2"></span><span id="task"></span>
+      </div>
+
+      <section id="home">
+        <div class="hero">
+          <div class="eyebrow">PyTorch &nbsp; / &nbsp; LFW</div>
+          <h1>Recognition lab</h1>
+          <p>Compare faces against your local gallery.<br>Start with a photo or add someone new.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <button data-go="image" class="primary">Analyse image →</button>
+            <button class="ghost" data-go="enrol">Enrol a person</button>
+          </div>
+          <canvas id="mesh" width="660" height="530" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="metrics tw-grid tw-gap-4 sm:tw-grid-cols-3">
+          <article>
+            <small>Encoder</small>
+            <strong id="model">—</strong><span id="device">Checking model</span>
+          </article>
+          <article>
+            <small>Enrolled people</small>
+            <strong id="count">—</strong><a href="#gallery">View gallery →</a>
+          </article>
+          <article>
+            <small>Analysed frames</small>
+            <strong id="frames">—</strong><span id="calls">Since server start</span>
+          </article>
+        </div>
+
+        <div class="bottom tw-grid tw-gap-4">
+          <article>
+            <h2>Recent activity</h2>
+            <div id="log"></div>
+          </article>
+          <article>
+            <h2>Verification results</h2>
+            <div id="report"></div>
+            <small>Held-out LFW pairs. Live camera results can differ.</small>
+          </article>
+        </div>
+      </section>
+
+      <section id="analysis" hidden>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+        <article class="controls d-flex flex-wrap align-items-center gap-3">
+          <input type="file" id="source" aria-label="Choose media" class="form-control">
+          <label id="step">Analyse every <select id="skip" class="form-select w-auto d-inline-block">
+              <option value="2">2nd</option>
+              <option value="3" selected>3rd</option>
+              <option value="4">4th</option>
+            </select> frame</label>
+          <button id="run" class="primary"></button>
+          <button id="stop" hidden>Stop camera</button>
+        </article>
+
+        <div class="bottom tw-grid tw-gap-4">
+          <div id="stage">
+            <div id="empty">Your preview will appear here.</div>
+            <div id="media">
+              <img hidden id="photo" alt="Uploaded preview">
+              <video hidden id="movie" playsinline muted controls></video>
+              <canvas id="boxes"></canvas>
+            </div>
+          </div>
+          <article>
+            <h2>Detections</h2>
+            <div id="speed"></div>
+            <div id="faces">Waiting for input</div>
+            <div id="seen"></div>
+            <small>Lower squared distance means a closer match. Similarity is a rescaled distance, not a probability.</small>
+          </article>
+        </div>
+      </section>
+
+      <section id="enrol" hidden>
+        <h1>Enrol a person</h1>
+        <p>Use 2–8 different, well-lit photos of the same person, with one frontal face in each.</p>
+        <form id="person" class="cardform">
+          <label for="name">Display name</label>
+          <input id="name" name="name" maxlength="60" class="form-control" required>
+          <label for="photos">Photos · JPEG, PNG or WebP · 10 MB each</label>
+          <input
+            type="file"
+            id="photos"
+            name="files"
+            accept="image/jpeg,image/png,image/webp"
+            class="form-control"
+            multiple
+            required
+          >
+          <div id="thumbs" class="d-flex gap-2 flex-wrap"></div>
+          <p>Only the name, average face embedding, photo count and date are saved locally. Use photos you have permission to enrol.</p>
+          <button class="primary">Save to gallery</button>
+        </form>
+      </section>
+
+      <section id="gallery" hidden>
+        <h1>Gallery</h1>
+        <p id="galleryInfo"></p>
+        <article>
+          <div id="people"></div>
+          <button class="primary mt-3" data-go="enrol">+ Enrol a person</button>
+        </article>
+      </section>
+
+      <footer>Academic demo &nbsp; · &nbsp; Check matches manually. Do not use for access control.</footer>
+    </main>
+
+    <script src="/vendor/jquery.min.js"></script>
+    <script src="/js/lab.js"></script>
+  </body>
+</html>
